@@ -1,7 +1,7 @@
-// Convierte el logo del lugar (crema sobre verde) en un PNG transparente color vino.
+// Convierte el logo del lugar (crema sobre verde) en un PNG transparente verde oliva.
 const sharp = require('sharp');
 const path = require('path');
-const COLOR = { r: 0x57, g: 0x29, b: 0x32 };
+const COLOR = { r: 0x3A, g: 0x43, b: 0x2A }; // verde oliva oscuro
 (async () => {
   const src = path.join(__dirname, '..', 'logo-lugar.jpg');
   const { data, info } = await sharp(src).greyscale().raw().toBuffer({ resolveWithObject: true });

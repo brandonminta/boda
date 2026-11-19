@@ -25,34 +25,50 @@
   if (invitado) {
     $('pases').hidden = false;
     $('pasesNumero').textContent = invitado.pases;
-    $('pasesTexto').textContent = invitado.pases === 1 ? 'lugar en su honor' : 'lugares en su honor';
+    $('pasesTexto').textContent = invitado.pases === 1 ? 'lugar para ti' : 'lugares para ustedes';
   }
 
-  // ───────── Sobre + música ─────────
+  // ───────── Sobre + música (tocadiscos) ─────────
   const audio = $('cancion');
-  const botonMusica = $('musica');
+  const sobre = $('sobre');
+  const tocadiscos = $('tocadiscos');
+  const discoMini = $('discoMini');
   audio.volume = 0.6;
 
-  function actualizarBoton() {
-    botonMusica.classList.toggle('pausa', audio.paused);
-    botonMusica.setAttribute('aria-label', audio.paused ? 'Reproducir música' : 'Pausar música');
+  function actualizarMusica() {
+    const sonando = !audio.paused;
+    document.body.classList.toggle('sonando', sonando);
+    $('estadoMusica').textContent = sonando ? 'Sonando' : 'En pausa';
+    const etiqueta = sonando ? 'Pausar música' : 'Reproducir música';
+    tocadiscos.setAttribute('aria-label', etiqueta);
+    discoMini.setAttribute('aria-label', etiqueta);
   }
+  const alternar = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
 
-  document.body.classList.add('cerrado');
-  $('abrir').addEventListener('click', () => {
-    audio.play().catch(() => {}).finally(actualizarBoton);
-    $('sobre').classList.add('abierto');
-    document.body.classList.remove('cerrado');
-    botonMusica.hidden = false;
-    requestAnimationFrame(() => document.body.classList.add('listo'));
-  });
-  botonMusica.addEventListener('click', () => {
-    audio.paused ? audio.play() : audio.pause();
-  });
-  audio.addEventListener('play', actualizarBoton);
-  audio.addEventListener('pause', actualizarBoton);
-  // pausa si el invitado cambia de app
+  let abierta = false;
+  function abrir() {
+    if (abierta) return;
+    abierta = true;
+    audio.play().catch(() => {});
+    sobre.classList.add('abriendo');
+    setTimeout(() => {
+      document.body.classList.remove('cerrado');
+      document.body.classList.add('listo');
+      sobre.classList.add('abierto');
+    }, 1100);
+  }
+  $('abrir').addEventListener('click', abrir);
+  $('abrir2').addEventListener('click', abrir);
+  tocadiscos.addEventListener('click', alternar);
+  discoMini.addEventListener('click', alternar);
+  audio.addEventListener('play', actualizarMusica);
+  audio.addEventListener('pause', actualizarMusica);
   document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); });
+
+  // El disco pequeño aparece cuando el tocadiscos de la portada sale de la pantalla
+  new IntersectionObserver(([e]) => {
+    discoMini.classList.toggle('visible', abierta && !e.isIntersecting);
+  }).observe(tocadiscos);
 
   // ───────── Cuenta regresiva ─────────
   const objetivo = new Date(C.fecha).getTime();
@@ -105,8 +121,9 @@
   const b = C.banco;
   $('bancoNombre').textContent = b.nombre;
   $('bancoTipo').textContent = b.tipo;
-  $('bancoNumero').textContent = b.numero;
-  $('bancoTitular').textContent = `${b.titular} · CI ${b.cedula}`;
+  $('bancoNumero').textContent = `N° ${b.numero}`;
+  $('bancoTitular').textContent = b.titular;
+  $('bancoCedula').textContent = `C.I. ${b.cedula}`;
 
   function aviso(texto) {
     const el = $('aviso');

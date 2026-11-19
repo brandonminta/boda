@@ -8,11 +8,11 @@ personalizado para cada invitado (nombre + número de pases).
 ```
 docs/                    ← el sitio publicado (GitHub Pages sirve esta carpeta)
   index.html             ← la invitación
-  css/estilos.css        ← diseño (paleta vino · salvia · oliva · crema)
+  css/estilos.css        ← diseño (verde oliva principal · vino acento · crema)
   js/config.js           ← ✏️ datos editables: fecha, lugar, WhatsApp, banco
   js/app.js              ← lógica (sobre, música, cuenta regresiva, confirmación)
   assets/img/            ← fotos optimizadas (WebP) y logo del lugar
-  assets/ornamentos/     ← hojas y flores en SVG (generadas, sin derechos de terceros)
+  assets/ornamentos/     ← ramos, rosas y hojas en SVG (generados, sin derechos de terceros)
   assets/audio/          ← canción
 invitados/invitados.csv  ← ✏️ lista de invitados
 scripts/                 ← herramientas (fotos, logo, ornamentos, enlaces)
@@ -58,4 +58,4 @@ Los originales en `fotos-novios/` no se suben al repositorio (son ~340 MB).
 
 `docs/assets/audio/cancion.mp3`. Los teléfonos no permiten reproducir audio automáticamente,
 por eso la invitación abre con un "sobre": al tocar **Abrir invitación** empieza la canción.
-Hay un botón flotante para pausarla.
+Un tocadiscos con vinilo girando en la portada (y un disco pequeño flotante al bajar) permite pausarla.
