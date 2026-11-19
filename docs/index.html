@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brandon & Andrea · 23.01.2027</title>
+  <meta name="description" content="¡Nos casamos! Acompáñanos el sábado 23 de enero de 2027.">
+  <meta name="theme-color" content="#572932">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Vista previa al compartir por WhatsApp -->
+  <meta property="og:title" content="Brandon & Andrea · ¡Nos casamos!">
+  <meta property="og:description" content="Sábado 23 de enero de 2027 · Casa Felix de Leon">
+  <meta property="og:image" content="https://brandonminta.github.io/boda/assets/img/vista-previa.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/portada.webp">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ═════════ SOBRE / PORTADA DE ENTRADA ═════════ -->
+  <div class="sobre" id="sobre" role="dialog" aria-label="Abrir invitación">
+    <img class="sobre__esquina sobre__esquina--a" src="assets/ornamentos/esquina.svg" alt="">
+    <img class="sobre__esquina sobre__esquina--b" src="assets/ornamentos/esquina.svg" alt="">
+    <div class="sobre__contenido">
+      <p class="etiqueta">Estás invitado a nuestra boda</p>
+      <div class="sello" aria-hidden="true"><span>B<i>&</i>A</span></div>
+      <p class="sobre__para" id="sobrePara" hidden>
+        <span class="etiqueta">Con mucho cariño para</span>
+        <span class="sobre__nombre" id="sobreNombre"></span>
+      </p>
+      <button class="boton boton--claro" id="abrir" type="button">
+        Abrir invitación
+      </button>
+      <p class="sobre__nota">♪ con música</p>
+    </div>
+  </div>
+
+  <!-- Botón flotante de música -->
+  <button class="musica" id="musica" type="button" aria-label="Pausar música" hidden>
+    <span class="musica__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <audio id="cancion" src="assets/audio/cancion.mp3" preload="auto" loop></audio>
+
+  <main class="invitacion" id="invitacion">
+
+    <!-- ═════════ 1 · PORTADA ═════════ -->
+    <section class="hero">
+      <div class="hero__texto">
+        <p class="etiqueta">¡Nos casamos!</p>
+        <h1 class="nombres">
+          <span>Brandon</span>
+          <span class="nombres__y">&amp;</span>
+          <span>Andrea</span>
+        </h1>
+      </div>
+      <figure class="hero__arco">
+        <img class="hero__foto" src="assets/img/portada.webp" alt="Brandon y Andrea">
+        <img class="hero__flor hero__flor--a" src="assets/ornamentos/esquina.svg" alt="">
+        <img class="hero__flor hero__flor--b" src="assets/ornamentos/esquina.svg" alt="">
+      </figure>
+      <p class="hero__fecha">23 · 01 · 2027</p>
+    </section>
+
+    <!-- ═════════ 2 · BENDICIÓN Y PADRES ═════════ -->
+    <section class="bloque">
+      <img class="divisor revela" src="assets/ornamentos/divisor.svg" alt="">
+      <blockquote class="cita revela">
+        <p>“He aquí, herencia de Jehová son los hijos; cosa de estima el fruto del vientre.”</p>
+        <cite>Salmos 127:3</cite>
+      </blockquote>
+
+      <p class="etiqueta revela">Bajo la bendición de Dios y nuestros padres</p>
+
+      <div class="padres revela">
+        <div class="padres__familia">
+          <p>Efrain Minta</p>
+          <p>Jessenia Gomez</p>
+        </div>
+        <span class="padres__y">&amp;</span>
+        <div class="padres__familia">
+          <p>Freddy Zaldumbide</p>
+          <p>Silvia Nuñez</p>
+        </div>
+      </div>
+    </section>
+
+    <figure class="foto-marco revela">
+      <img src="assets/img/propuesta.webp" alt="La propuesta" loading="lazy">
+    </figure>
+
+    <!-- ═════════ 3 · LA FECHA ═════════ -->
+    <section class="bloque">
+      <blockquote class="cita cita--chica revela">
+        <p>“Más valen dos que uno, porque obtienen más fruto de su esfuerzo. Si caen, el uno levanta al otro. ¡Ay del que cae y no tiene quien lo levante!”</p>
+        <cite>Eclesiastés 4:9-10</cite>
+      </blockquote>
+
+      <img class="divisor divisor--chico revela" src="assets/ornamentos/divisor.svg" alt="">
+
+      <p class="texto revela">Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amamos los hace inolvidables.</p>
+      <p class="texto texto--acento revela">Celebraremos este día con amor, alegría y gratitud a Dios</p>
+
+      <div class="fecha revela">
+        <span class="fecha__dia-semana">Sábado</span>
+        <div class="fecha__fila">
+          <span>23</span><i></i><span class="fecha__mes">Enero</span><i></i><span>2027</span>
+        </div>
+      </div>
+
+      <div class="cuenta revela" id="cuenta" aria-live="polite">
+        <div><b data-u="d">0</b><span>días</span></div>
+        <div><b data-u="h">0</b><span>horas</span></div>
+        <div><b data-u="m">0</b><span>min</span></div>
+        <div><b data-u="s">0</b><span>seg</span></div>
+      </div>
+      <p class="cuenta__fin" id="cuentaFin" hidden>¡Hoy es el gran día!</p>
+    </section>
+
+    <!-- Ceremonia -->
+    <section class="bloque bloque--tarjeta">
+      <article class="tarjeta revela">
+        <img class="tarjeta__ramita" src="assets/ornamentos/ramita.svg" alt="">
+        <p class="etiqueta">Ceremonia cristiana</p>
+        <p class="tarjeta__hora">11:00 <small>am</small></p>
+        <img class="logo-lugar" src="assets/img/logo-lugar.png" alt="Casa Felix de Leon" loading="lazy">
+        <div class="botones">
+          <a class="boton" id="btnMapa" href="#" target="_blank" rel="noopener">Ver ubicación</a>
+          <a class="boton boton--linea" id="btnCalendario" href="#" target="_blank" rel="noopener">Agendar</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Galería -->
+    <section class="galeria" aria-label="Nuestra historia">
+      <p class="etiqueta revela">Nuestra historia</p>
+      <div class="galeria__pista">
+        <img src="assets/img/anillo.webp" alt="" loading="lazy">
+        <img src="assets/img/arco.webp" alt="" loading="lazy">
+        <img src="assets/img/manos.webp" alt="" loading="lazy">
+        <img src="assets/img/ventana.webp" alt="" loading="lazy">
+        <img src="assets/img/padres.webp" alt="" loading="lazy">
+        <img src="assets/img/montana.webp" alt="" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ═════════ 4 · VESTIMENTA Y PASES ═════════ -->
+    <section class="bloque">
+      <img class="divisor revela" src="assets/ornamentos/divisor.svg" alt="">
+      <p class="etiqueta revela">Código de vestimenta</p>
+      <p class="titulo revela">Formal · Elegante</p>
+      <div class="vestimenta revela" aria-hidden="true">
+        <!-- traje -->
+        <svg viewBox="0 0 64 64"><path d="M22 8l10 10 10-10 12 6-4 42H14L10 14z M32 18v38 M22 8l4 22 6-12 6 12 4-22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M29 21l3 3 3-3-3-2z" fill="currentColor"/></svg>
+        <!-- vestido -->
+        <svg viewBox="0 0 64 64"><path d="M26 6v10l-4 8 4 6-12 28h36L38 30l4-6-4-8V6 M26 16h12 M26 30h12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div class="pases revela" id="pases" hidden>
+        <p class="etiqueta">Hemos reservado</p>
+        <p class="pases__numero" id="pasesNumero">2</p>
+        <p class="etiqueta" id="pasesTexto">lugares en su honor</p>
+      </div>
+
+      <div class="confirmar revela">
+        <p class="texto">Tu presencia es muy importante para nosotros.<br>Por favor confirma tu asistencia<span id="confirmarFecha"></span>.</p>
+        <div class="botones">
+          <a class="boton" id="btnSi" href="#" target="_blank" rel="noopener">Confirmar asistencia</a>
+          <a class="boton boton--linea" id="btnNo" href="#" target="_blank" rel="noopener">No podré asistir</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 5 · REGALOS ═════════ -->
+    <section class="bloque bloque--salvia">
+      <img class="regalo-icono revela" src="assets/ornamentos/ramita.svg" alt="">
+      <p class="etiqueta revela">Con mucho cariño</p>
+      <p class="texto revela">El regalo más hermoso será compartir este día contigo. Si deseas obsequiarnos algo más, tendremos <em>lluvia de sobres</em> para seguir construyendo nuestros sueños juntos.</p>
+      <p class="texto revela">Les agradecemos por cualquier contribución que sientan hacer, pero sobre todo sus oraciones para nuestro nuevo hogar.</p>
+
+      <details class="banco revela">
+        <summary>Ver datos bancarios</summary>
+        <p class="texto texto--chico">Para quienes con mucho amor nos han preguntado cómo apoyarnos o qué nos hace falta para nuestro nuevo hogar:</p>
+        <dl>
+          <dt id="bancoNombre"></dt>
+          <dd id="bancoTipo"></dd>
+          <dd class="banco__numero">N° <span id="bancoNumero"></span></dd>
+          <dd id="bancoTitular"></dd>
+        </dl>
+        <button class="boton boton--linea" id="copiar" type="button">Copiar número de cuenta</button>
+      </details>
+    </section>
+
+    <!-- Cierre -->
+    <section class="cierre">
+      <img class="cierre__foto" src="assets/img/cierre.webp" alt="" loading="lazy">
+      <div class="cierre__velo"></div>
+      <div class="cierre__texto revela">
+        <p class="cierre__frase">Gracias por ser parte de nuestra historia</p>
+        <p class="nombres nombres--chico">Brandon <span class="nombres__y">&amp;</span> Andrea</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

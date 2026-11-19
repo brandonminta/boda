@@ -1,0 +1,7 @@
+node_modules/
+# Fotos originales (pesadas) — en el sitio solo van las versiones optimizadas de docs/assets/img
+fotos-novios/
+*.lnk
+sound.mp3
+# Archivo de envío generado (se regenera con npm run invitaciones)
+invitados/enviar.html

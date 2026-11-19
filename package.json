@@ -1,0 +1,17 @@
+{
+  "name": "boda-brandon-andrea",
+  "version": "1.0.0",
+  "scripts": {
+    "fotos": "node scripts/optimizar-fotos.js",
+    "logo": "node scripts/logo.js",
+    "ornamentos": "node scripts/ornamentos.js",
+    "invitaciones": "node scripts/generar-invitaciones.js",
+    "ver": "npx --yes serve docs -l 8080"
+  },
+  "description": "Invitación digital de boda · Brandon & Andrea · 23.01.2027",
+  "devDependencies": {
+    "playwright": "1.59",
+    "sharp": "^0.35.5"
+  },
+  "private": true
+}
