@@ -42,6 +42,10 @@ npm run ver                 # ver la invitación en http://localhost:8080
    - `invitados/enviar.html` — ábrelo en el navegador: un botón de **WhatsApp** por invitado
      con el mensaje listo; se marcan las que ya enviaste.
 
+**Invitados nuevos:** agrega la fila en cualquier lugar del CSV y vuelve a correr
+`npm run invitaciones`. Los enlaces ya enviados no cambian y las marcas de "enviada" se
+conservan. No hace falta subir nada a GitHub.
+
 Cada enlace lleva el nombre y los pases codificados (`?i=...`), así la lista completa de
 invitados **no** queda publicada en el sitio.
 
@@ -75,7 +79,7 @@ flotante al bajar) permite pausarla.
 2. En GitHub: **Settings → Pages → Build and deployment**
    - Source: **Deploy from a branch**
    - Branch: **main** · carpeta **/docs** → **Save**
-3. A los 1–2 minutos estará en `https://brandonminta.github.io/boda/`.
+3. A los 1–2 minutos estará en `https://boda.brapho.com/` (dominio en Cloudflare: CNAME `boda` → `brandonminta.github.io`, solo DNS).
 4. Genera los enlaces: `npm run invitaciones` y abre `invitados/enviar.html`.
 
 La carpeta `invitados/` **no** se sube a GitHub: la lista de invitados y teléfonos

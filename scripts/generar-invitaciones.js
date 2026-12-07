@@ -11,7 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const BASE = process.env.BASE_URL || 'https://brandonminta.github.io/boda/';
+const BASE = process.env.BASE_URL || 'https://boda.brapho.com/';
 const DIR = path.join(__dirname, '..', 'invitados');
 
 function leerCSV(texto) {
@@ -61,12 +61,13 @@ tr.hecho{opacity:.4}</style>
 <h1>Invitaciones · ${filas.length} invitaciones · ${totalPases} pases</h1>
 <p>Toca <b>WhatsApp</b> para abrir el chat con el mensaje listo. La fila se marca al enviarla (solo en este navegador).</p>
 <table><tr><th>Invitado</th><th>Pases</th><th>Ver</th><th></th></tr>
-${filas.map((f, i) => `<tr id="g${i}"><td>${esc(f.nombre)}</td><td>${f.pases}</td><td><a href="${esc(f.enlace)}" target="_blank">abrir</a></td><td><a class="wa" href="${esc(f.wa)}" target="_blank" onclick="marcar(${i})">WhatsApp</a></td></tr>`).join('\n')}
+${filas.map((f) => `<tr data-k="${esc(f.enlace)}"><td>${esc(f.nombre)}</td><td>${f.pases}</td><td><a href="${esc(f.enlace)}" target="_blank">abrir</a></td><td><a class="wa" href="${esc(f.wa)}" target="_blank" onclick="marcar(this)">WhatsApp</a></td></tr>`).join('\n')}
 </table>
 <script>
-const k='enviadas';let s;try{s=new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch{s=new Set()}
-s.forEach(i=>document.getElementById('g'+i)?.classList.add('hecho'));
-function marcar(i){s.add(i);document.getElementById('g'+i).classList.add('hecho');try{localStorage.setItem(k,JSON.stringify([...s]))}catch{}}
+// Recuerda las enviadas por enlace (no por fila), así puedes agregar invitados en cualquier orden
+const k='enviadas-v2';let s;try{s=new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch{s=new Set()}
+document.querySelectorAll('tr[data-k]').forEach(tr=>{if(s.has(tr.dataset.k))tr.classList.add('hecho')});
+function marcar(a){const tr=a.closest('tr');s.add(tr.dataset.k);tr.classList.add('hecho');try{localStorage.setItem(k,JSON.stringify([...s]))}catch{}}
 </script>`);
 
 console.log(`✓ ${filas.length} invitaciones (${totalPases} pases) → invitados/enlaces.csv y invitados/enviar.html`);
