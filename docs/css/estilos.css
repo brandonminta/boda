@@ -120,23 +120,20 @@ p { margin: 0; }
 }
 .sobre__cabecera { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; min-height: 5.5rem; justify-content: center; }
 .sobre__cabecera > .etiqueta { margin: 0; }
-.sobre__remite {
-  margin-bottom: .5rem;
-  font-family: var(--display); font-style: italic; font-size: 2.2rem; line-height: 1.1;
-  color: var(--oliva-900);
+.sobre__saludo {
+  margin-bottom: .7rem;
+  font-family: var(--display); font-style: italic; font-size: 1.9rem; line-height: 1.2;
+  color: var(--oliva-900); text-wrap: balance; max-width: 20rem;
 }
-.sobre__remite span { font-size: .6em; color: var(--oliva-medio); }
-/* Nombre del invitado escrito en el sobre */
-.carta-sobre__para {
-  position: absolute; z-index: 4; left: 8%; right: 8%; bottom: 7%;
-  font-family: var(--display); font-style: italic; font-size: clamp(1.05rem, 5vw, 1.3rem); line-height: 1.2;
-  color: var(--crema); text-shadow: 0 1px 2px rgba(20, 24, 14, .35);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  transition: opacity .6s var(--suave);
+.sobre__texto {
+  max-width: 19rem; font-size: 1.15rem; line-height: 1.55; font-style: italic;
+  color: var(--tinta-suave); text-wrap: balance;
 }
-.sobre.carta-fuera .carta-sobre__para { opacity: 0; }
+.sobre__remitente { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; }
+.sobre__remite { font-family: var(--display); font-style: italic; font-size: 1.45rem; line-height: 1.2; color: var(--oliva-900); }
+.sobre__remite span { font-size: .7em; color: var(--oliva-medio); }
+.sobre__fecha { margin: .2rem 0 1.6rem; font-size: 1.05rem; color: var(--tinta-suave); }
 .sobre__pie {
-  position: relative; z-index: 3;
   font-family: var(--rotulo); font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--oliva);
   animation: pulso 2.6s ease-in-out infinite;
 }
@@ -210,7 +207,7 @@ p { margin: 0; }
 .sobre.abriendo .sello { animation: none; transform: scale(1.25); opacity: 0; pointer-events: none; }
 .sobre.abriendo .carta-sobre__solapa { transform: rotateX(180deg); transition-delay: .25s; }
 .sobre.abriendo .carta-sobre { cursor: default; }
-.sobre.abriendo .sobre__pie,
+.sobre.abriendo .sobre__remitente,
 .sobre.abriendo .sobre__cabecera { opacity: 0; animation: none; transition: opacity .6s var(--suave); }
 .sobre.carta-fuera .carta-sobre__solapa { z-index: 1; }
 .sobre.carta-fuera .carta { transform: translateY(-62%); }

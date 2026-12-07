@@ -23,23 +23,36 @@
 
   if (invitado) {
     const uno = invitado.pases === 1;
-    if (invitado.nombre) {
-      $('sobreNombre').textContent = invitado.nombre;
-      $('sobreNombre').hidden = false;
-      document.title = `${invitado.nombre} · Boda de ${C.novio} & ${C.novia}`;
-    }
+    const nombre = invitado.nombre;
     // Saludo: viene en el enlace (columna "saludo" del CSV) o se deduce
     const saludo = invitado.saludo
-      || (/^familia\b/i.test(invitado.nombre) ? 'Estimada' : uno ? 'Querido(a)' : 'Queridos');
-    $('saludo').textContent = invitado.nombre ? `${saludo} ${invitado.nombre}:` : `${saludo}:`;
-    $('mensajeTexto').textContent = uno
-      ? 'Con mucha alegría queremos que seas parte del día en que uniremos nuestras vidas ante Dios.'
-      : 'Con mucha alegría queremos que sean parte del día en que uniremos nuestras vidas ante Dios.';
+      || (/^familia\b/i.test(nombre) ? 'Estimada' : uno ? 'Querido(a)' : 'Queridos');
+    // Registro: plural → ustedes · "Estimado/a" → usted · "Querido/a" → tú
+    const forma = !uno ? 'ustedes' : /^estimad/i.test(saludo) ? 'usted' : 'tu';
+    const T = (ustedes, usted, tu) => ({ ustedes, usted, tu })[forma];
+
+    if (nombre) document.title = `${nombre} · Boda de ${C.novio} & ${C.novia}`;
+    const lineaSaludo = nombre ? `${saludo} ${nombre}:` : `${saludo}:`;
+
+    $('sobreSaludo').textContent = lineaSaludo;
+    $('sobreSaludo').hidden = false;
+    $('sobreTexto').textContent = T(
+      'Gracias por acompañarnos en esta fecha tan especial. Con mucho agrado les presentamos su invitación a nuestra boda.',
+      'Gracias por acompañarnos en esta fecha tan especial. Con mucho agrado le presentamos su invitación a nuestra boda.',
+      'Gracias por acompañarnos en esta fecha tan especial. Con mucho agrado te presentamos tu invitación a nuestra boda.');
+
+    $('saludo').textContent = lineaSaludo;
+    $('mensajeTexto').textContent = T(
+      'Con mucha alegría queremos que sean parte del día en que uniremos nuestras vidas ante Dios.',
+      'Con mucha alegría queremos que sea parte del día en que uniremos nuestras vidas ante Dios.',
+      'Con mucha alegría queremos que seas parte del día en que uniremos nuestras vidas ante Dios.');
     $('pasesNumero').textContent = invitado.pases;
-    $('pasesTexto').textContent = uno ? 'lugar para ti' : 'lugares para ustedes';
-    $('pasesNota').textContent = uno
-      ? 'Si por algún motivo no pudieras acompañarnos, te pedimos avisarnos lo antes posible para poder organizarnos.'
-      : 'Si por algún motivo no pudieran acompañarnos, les pedimos avisarnos lo antes posible para poder organizarnos.';
+    $('pasesTexto').textContent = T(
+      `${invitado.pases === 1 ? 'lugar' : 'lugares'} para ustedes`, 'lugar para usted', 'lugar para ti');
+    $('pasesNota').textContent = T(
+      'Si por algún motivo no pudieran acompañarnos, les pedimos avisarnos lo antes posible para poder organizarnos.',
+      'Si por algún motivo no pudiera acompañarnos, le pedimos avisarnos lo antes posible para poder organizarnos.',
+      'Si por algún motivo no pudieras acompañarnos, te pedimos avisarnos lo antes posible para poder organizarnos.');
     $('mensaje').hidden = false;
   }
 

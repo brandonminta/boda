@@ -34,6 +34,13 @@ if (!fs.existsSync(CSV)) {
   process.exit(0);
 }
 const invitados = leerCSV(fs.readFileSync(CSV, 'utf8'));
+
+// Enlaces de la corrida anterior, para avisar si alguno cambió
+const ANTES = path.join(DIR, 'enlaces.csv');
+const previos = new Map();
+if (fs.existsSync(ANTES)) {
+  for (const f of leerCSV(fs.readFileSync(ANTES, 'utf8'))) if (f.enlace) previos.set(f.nombre, f.enlace);
+}
 let totalPases = 0;
 const sinSaludo = [];
 const filas = invitados.map((g) => {
@@ -73,4 +80,10 @@ function marcar(a){const tr=a.closest('tr');s.add(tr.dataset.k);tr.classList.add
 console.log(`✓ ${filas.length} invitaciones (${totalPases} pases) → invitados/enlaces.csv y invitados/enviar.html`);
 if (sinSaludo.length) {
   console.log(`⚠ Sin columna "saludo" (se mostrará "Querido(a)"): ${sinSaludo.join(', ')}`);
+}
+const cambiados = filas.filter((f) => previos.has(f.nombre) && previos.get(f.nombre) !== f.enlace);
+if (cambiados.length) {
+  console.log(`⚠ Cambió el enlace de: ${cambiados.map((f) => f.nombre).join(', ')}`);
+  console.log('  (editaste sus pases o saludo). Si ya les enviaste el anterior, sigue funcionando');
+  console.log('  pero con los datos viejos: reenvíales el nuevo.');
 }

@@ -42,6 +42,12 @@ npm run ver                 # ver la invitación en http://localhost:8080
    - `invitados/enviar.html` — ábrelo en el navegador: un botón de **WhatsApp** por invitado
      con el mensaje listo; se marcan las que ya enviaste.
 
+**¿Se sobrescriben los enlaces?** `enlaces.csv` y `enviar.html` se rehacen cada vez, pero cada
+enlace sale **idéntico** mientras no cambies nombre, pases o saludo de esa persona. Si los
+cambias, el script te avisa para que le reenvíes el nuevo.
+
+**Vista previa de WhatsApp:** `npm run vista-previa` rehace `docs/assets/img/vista-previa.jpg`.
+
 **Invitados nuevos:** agrega la fila en cualquier lugar del CSV y vuelve a correr
 `npm run invitaciones`. Los enlaces ya enviados no cambian y las marcas de "enviada" se
 conservan. No hace falta subir nada a GitHub.
