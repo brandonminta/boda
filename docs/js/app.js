@@ -2,26 +2,40 @@
   const C = window.BODA;
   const $ = (id) => document.getElementById(id);
 
-  // ───────── Invitado (viene codificado en el enlace: ?i=...) ─────────
-  function leerInvitado() {
-    const codigo = new URLSearchParams(location.search).get('i');
+  // ───────── Invitado ─────────
+  // Enlace nuevo: ?i=<código fijo de 8 letras>. Los datos están cifrados en datos/invitados.json
+  // y solo se pueden leer con ese código (la lista completa no queda expuesta).
+  // Enlace antiguo: ?i=<datos en base64>, se sigue aceptando.
+  const enc = new TextEncoder();
+  const b64 = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const normalizar = (d) => ({
+    nombre: String(d.n || '').trim(),
+    pases: Math.max(1, parseInt(d.p, 10) || 1),
+    saludo: String(d.s || '').trim(),
+  });
+
+  async function leerInvitado() {
+    const codigo = (new URLSearchParams(location.search).get('i') || '').trim();
     if (!codigo) return null;
     try {
-      const b64 = codigo.replace(/-/g, '+').replace(/_/g, '/');
-      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-      const datos = JSON.parse(new TextDecoder().decode(bytes));
-      return {
-        nombre: String(datos.n || '').trim(),
-        pases: Math.max(1, parseInt(datos.p, 10) || 1),
-        saludo: String(datos.s || '').trim(),
-      };
+      if (/^[a-z0-9]{8}$/i.test(codigo)) {
+        const id = codigo.toLowerCase();
+        const ref = hex(await crypto.subtle.digest('SHA-256', enc.encode('ref:' + id))).slice(0, 16);
+        const tabla = await (await fetch('datos/invitados.json', { cache: 'no-cache' })).json();
+        if (!tabla[ref]) return null;
+        const bruto = b64(tabla[ref]);
+        const clave = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', enc.encode('clave:' + id)), 'AES-GCM', false, ['decrypt']);
+        const plano = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bruto.slice(0, 12) }, clave, bruto.slice(12));
+        return normalizar(JSON.parse(new TextDecoder().decode(plano)));
+      }
+      return normalizar(JSON.parse(new TextDecoder().decode(b64(codigo))));
     } catch {
       return null;
     }
   }
-  const invitado = leerInvitado();
 
-  if (invitado) {
+  function aplicar(invitado) {
     const uno = invitado.pases === 1;
     const nombre = invitado.nombre;
     // Saludo: viene en el enlace (columna "saludo" del CSV) o se deduce
@@ -54,7 +68,22 @@
       'Si por algún motivo no pudiera acompañarnos, le pedimos avisarnos lo antes posible para poder organizarnos.',
       'Si por algún motivo no pudieras acompañarnos, te pedimos avisarnos lo antes posible para poder organizarnos.');
     $('mensaje').hidden = false;
+
+    // Aviso discreto por WhatsApp (solo si hay número configurado y viene un invitado)
+    if (C.whatsapp) {
+      const quien = invitado.nombre ? `Soy ${invitado.nombre}. ` : '';
+      const texto = `¡Hola ${C.novio} y ${C.novia}! ${quien}Lamentablemente no podremos acompañarlos en su boda. Les deseamos muchas bendiciones. 🤍`;
+      $('btnAviso').href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(texto)}`;
+      $('btnAviso').hidden = false;
+    }
   }
+
+
+  // El saludo del sobre aparece suavemente cuando ya se leyó el invitado
+  leerInvitado().then((invitado) => {
+    if (invitado) aplicar(invitado);
+    document.body.classList.add('invitado-listo');
+  });
 
   // ───────── Sobre + música (tocadiscos) ─────────
   const audio = $('cancion');
@@ -145,14 +174,6 @@
   cal.searchParams.set('details', `Ceremonia cristiana · 10:30 a. m.\nCódigo de vestimenta: Formal\n${location.origin + location.pathname}`);
   cal.searchParams.set('location', `${C.lugar} — ${C.mapa}`);
   $('btnCalendario').href = cal.toString();
-
-  // Aviso discreto por WhatsApp (solo si hay número configurado y viene un invitado)
-  if (C.whatsapp && invitado) {
-    const quien = invitado.nombre ? `Soy ${invitado.nombre}. ` : '';
-    const texto = `¡Hola ${C.novio} y ${C.novia}! ${quien}Lamentablemente no podremos acompañarlos en su boda. Les deseamos muchas bendiciones. 🤍`;
-    $('btnAviso').href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(texto)}`;
-    $('btnAviso').hidden = false;
-  }
 
   // ───────── Aparición al hacer scroll ─────────
   const io = new IntersectionObserver((entradas) => {

@@ -25,35 +25,32 @@ npm install                 # una sola vez
 npm run ver                 # ver la invitación en http://localhost:8080
 ```
 
-### Invitados (60–70 invitaciones)
+### Invitados
 
-1. Llena `invitados/invitados.csv` (puedes editarlo en Excel/Google Sheets y exportar a CSV):
+1. Llena `invitados/invitados.csv` en Excel o Google Sheets (comas o punto y coma):
 
-   | nombre               | pases | saludo    | telefono      |
-   |----------------------|-------|-----------|---------------|
-   | Familia Pérez        | 4     | Estimada  | 593991234567  |
-   | Juan y María         | 2     | Queridos  |               |
-   | Marcos               | 1     | Querido   |               |
+   | nombre               | pases | saludo    | telefono      | codigo   |
+   |----------------------|-------|-----------|---------------|----------|
+   | Familia Pérez        | 4     | Estimada  | 593991234567  |          |
+   | Juan y María         | 2     | Queridos  |               |          |
+   | Marcos               | 1     | Querido   |               |          |
 
-   `saludo` arma la carta personal: «Estimada Familia Pérez:», «Querido Marcos:».
+   - `saludo` arma el saludo: «Estimada Familia Pérez:», «Querido Marcos:».
+     «Estimado/a» con 1 lugar trata de usted; «Querido/a», de tú; varios lugares, de ustedes.
+   - `telefono` es opcional y **nunca se publica** (solo arma el botón de WhatsApp).
+   - `codigo` déjalo vacío: el script lo llena la primera vez. **No lo borres ni lo cambies.**
 
-2. `npm run invitaciones` genera:
-   - `invitados/enlaces.csv` — el enlace único de cada invitado.
-   - `invitados/enviar.html` — ábrelo en el navegador: un botón de **WhatsApp** por invitado
-     con el mensaje listo; se marcan las que ya enviaste.
+2. `npm run invitaciones` → asigna códigos, crea `invitados/enlaces.csv`, `invitados/enviar.html`
+   y los datos cifrados `docs/datos/invitados.json`.
+3. `npm run publicar` → sube los datos (1–2 min y ya se ven en la invitación).
+4. Abre `invitados/enviar.html`: «abrir» para revisar, «WhatsApp» para enviar.
 
-**¿Se sobrescriben los enlaces?** `enlaces.csv` y `enviar.html` se rehacen cada vez, pero cada
-enlace sale **idéntico** mientras no cambies nombre, pases o saludo de esa persona. Si los
-cambias, el script te avisa para que le reenvíes el nuevo.
+**El enlace de cada invitado es fijo** (`https://boda.brapho.com/?i=k7p2x9ma`): puedes cambiar
+su nombre, saludo o lugares, correr los pasos 2 y 3, y el mismo enlace mostrará los datos nuevos.
+Si borras a alguien de la lista, su enlace muestra la invitación general (sin carta ni lugares).
 
-**Vista previa de WhatsApp:** `npm run vista-previa` rehace `docs/assets/img/vista-previa.jpg`.
-
-**Invitados nuevos:** agrega la fila en cualquier lugar del CSV y vuelve a correr
-`npm run invitaciones`. Los enlaces ya enviados no cambian y las marcas de "enviada" se
-conservan. No hace falta subir nada a GitHub.
-
-Cada enlace lleva el nombre y los pases codificados (`?i=...`), así la lista completa de
-invitados **no** queda publicada en el sitio.
+**Privacidad:** los nombres, saludos y lugares se publican cifrados; cada invitado solo puede
+leer los suyos con su enlace. La carpeta `invitados/` nunca se sube a GitHub.
 
 ### Avisos de inasistencia
 
