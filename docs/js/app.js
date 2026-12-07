@@ -10,22 +10,37 @@
       const b64 = codigo.replace(/-/g, '+').replace(/_/g, '/');
       const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
       const datos = JSON.parse(new TextDecoder().decode(bytes));
-      return { nombre: String(datos.n || '').trim(), pases: Math.max(1, parseInt(datos.p, 10) || 1) };
+      return {
+        nombre: String(datos.n || '').trim(),
+        pases: Math.max(1, parseInt(datos.p, 10) || 1),
+        saludo: String(datos.s || '').trim(),
+      };
     } catch {
       return null;
     }
   }
   const invitado = leerInvitado();
 
-  if (invitado && invitado.nombre) {
-    $('sobreNombre').textContent = invitado.nombre;
-    $('sobrePara').hidden = false;
-    document.title = `${invitado.nombre} · Boda de ${C.novio} & ${C.novia}`;
-  }
   if (invitado) {
-    $('pases').hidden = false;
+    const uno = invitado.pases === 1;
+    if (invitado.nombre) {
+      $('sobreNombre').textContent = invitado.nombre;
+      $('sobreNombre').hidden = false;
+      document.title = `${invitado.nombre} · Boda de ${C.novio} & ${C.novia}`;
+    }
+    // Saludo: viene en el enlace (columna "saludo" del CSV) o se deduce
+    const saludo = invitado.saludo
+      || (/^familia\b/i.test(invitado.nombre) ? 'Estimada' : uno ? 'Querido(a)' : 'Queridos');
+    $('saludo').textContent = invitado.nombre ? `${saludo} ${invitado.nombre}:` : `${saludo}:`;
+    $('mensajeTexto').textContent = uno
+      ? 'Con mucha alegría queremos que seas parte del día en que uniremos nuestras vidas ante Dios.'
+      : 'Con mucha alegría queremos que sean parte del día en que uniremos nuestras vidas ante Dios.';
     $('pasesNumero').textContent = invitado.pases;
-    $('pasesTexto').textContent = invitado.pases === 1 ? 'lugar para ti' : 'lugares para ustedes';
+    $('pasesTexto').textContent = uno ? 'lugar para ti' : 'lugares para ustedes';
+    $('pasesNota').textContent = uno
+      ? 'Si por algún motivo no pudieras acompañarnos, te pedimos avisarnos lo antes posible para poder organizarnos.'
+      : 'Si por algún motivo no pudieran acompañarnos, les pedimos avisarnos lo antes posible para poder organizarnos.';
+    $('mensaje').hidden = false;
   }
 
   // ───────── Sobre + música (tocadiscos) ─────────
@@ -34,6 +49,11 @@
   const tocadiscos = $('tocadiscos');
   const discoMini = $('discoMini');
   audio.volume = 0.6;
+  audio.src = C.cancion || 'assets/audio/cancion.mp3';
+  const inicio = Number(C.cancionInicio) || 0;
+  // Empieza en el segundo elegido y, al terminar, vuelve a ese mismo punto
+  audio.addEventListener('loadedmetadata', () => { if (inicio && audio.currentTime < inicio) audio.currentTime = inicio; }, { once: true });
+  audio.addEventListener('ended', () => { audio.currentTime = inicio; audio.play().catch(() => {}); });
 
   function actualizarMusica() {
     const sonando = !audio.paused;
@@ -50,15 +70,23 @@
     if (abierta) return;
     abierta = true;
     audio.play().catch(() => {});
+    const rapido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t = rapido ? [0, 0, 0] : [1000, 2100, 2800];
+    // 1) se rompe el sello y se abre la solapa
     sobre.classList.add('abriendo');
+    // 2) la carta sale del sobre
+    setTimeout(() => sobre.classList.add('carta-fuera'), t[0]);
+    // 3) se acerca y la luz inunda la pantalla
+    setTimeout(() => sobre.classList.add('final'), t[1]);
+    // 4) aparece la invitación
     setTimeout(() => {
       document.body.classList.remove('cerrado');
       document.body.classList.add('listo');
       sobre.classList.add('abierto');
-    }, 1100);
+    }, t[2]);
   }
   $('abrir').addEventListener('click', abrir);
-  $('abrir2').addEventListener('click', abrir);
+  $('cartaSobre').addEventListener('click', abrir);
   tocadiscos.addEventListener('click', alternar);
   discoMini.addEventListener('click', alternar);
   audio.addEventListener('play', actualizarMusica);
@@ -101,45 +129,17 @@
   cal.searchParams.set('action', 'TEMPLATE');
   cal.searchParams.set('text', `Boda de ${C.novio} & ${C.novia}`);
   cal.searchParams.set('dates', `${utc(C.fecha)}/${utc(C.fin)}`);
-  cal.searchParams.set('details', `Ceremonia cristiana · 11:00 am\nCódigo de vestimenta: Formal / Elegante\n${location.origin + location.pathname}`);
+  cal.searchParams.set('details', `Ceremonia cristiana · 10:30 a. m.\nCódigo de vestimenta: Formal\n${location.origin + location.pathname}`);
   cal.searchParams.set('location', `${C.lugar} — ${C.mapa}`);
   $('btnCalendario').href = cal.toString();
 
-  const quien = invitado && invitado.nombre ? invitado.nombre : '';
-  const msjSi = quien
-    ? `¡Hola ${C.novio} y ${C.novia}! Soy ${quien}. Con mucha alegría confirmo nuestra asistencia a su boda (${invitado.pases} ${invitado.pases === 1 ? 'pase' : 'pases'}). 🤍`
-    : `¡Hola ${C.novio} y ${C.novia}! Con mucha alegría confirmo mi asistencia a su boda. Mi nombre es: `;
-  const msjNo = quien
-    ? `¡Hola ${C.novio} y ${C.novia}! Soy ${quien}. Lamentablemente no podré acompañarlos, pero les deseo muchas bendiciones. 🤍`
-    : `¡Hola ${C.novio} y ${C.novia}! Lamentablemente no podré acompañarlos, pero les deseo muchas bendiciones. Mi nombre es: `;
-  const wa = (texto) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(texto)}`;
-  $('btnSi').href = wa(msjSi);
-  $('btnNo').href = wa(msjNo);
-  if (C.confirmarAntesDe) $('confirmarFecha').textContent = ` antes del ${C.confirmarAntesDe}`;
-
-  // ───────── Datos bancarios ─────────
-  const b = C.banco;
-  $('bancoNombre').textContent = b.nombre;
-  $('bancoTipo').textContent = b.tipo;
-  $('bancoNumero').textContent = `N° ${b.numero}`;
-  $('bancoTitular').textContent = b.titular;
-  $('bancoCedula').textContent = `C.I. ${b.cedula}`;
-
-  function aviso(texto) {
-    const el = $('aviso');
-    el.textContent = texto;
-    el.classList.add('visible');
-    clearTimeout(aviso.t);
-    aviso.t = setTimeout(() => el.classList.remove('visible'), 2200);
+  // Aviso discreto por WhatsApp (solo si hay número configurado y viene un invitado)
+  if (C.whatsapp && invitado) {
+    const quien = invitado.nombre ? `Soy ${invitado.nombre}. ` : '';
+    const texto = `¡Hola ${C.novio} y ${C.novia}! ${quien}Lamentablemente no podremos acompañarlos en su boda. Les deseamos muchas bendiciones. 🤍`;
+    $('btnAviso').href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(texto)}`;
+    $('btnAviso').hidden = false;
   }
-  $('copiar').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(b.numero);
-      aviso('Número de cuenta copiado ✓');
-    } catch {
-      aviso(`N° ${b.numero}`);
-    }
-  });
 
   // ───────── Aparición al hacer scroll ─────────
   const io = new IntersectionObserver((entradas) => {

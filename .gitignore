@@ -3,5 +3,5 @@ node_modules/
 fotos-novios/
 *.lnk
 sound.mp3
-# Archivo de envío generado (se regenera con npm run invitaciones)
-invitados/enviar.html
+# Lista de invitados y enlaces: solo en tu computadora, nunca en GitHub
+invitados/

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Brandon & Andrea · 23.01.2027</title>
-  <meta name="description" content="¡Nos casamos! Acompáñanos el sábado 23 de enero de 2027.">
-  <meta name="theme-color" content="#F8F4EC">
+  <meta name="description" content="Nuestra boda · Sábado 23 de enero de 2027">
+  <meta name="theme-color" content="#4B5535">
   <meta name="robots" content="noindex, nofollow">
 
   <!-- Vista previa al compartir por WhatsApp -->
-  <meta property="og:title" content="Brandon & Andrea · ¡Nos casamos!">
+  <meta property="og:title" content="Brandon & Andrea · Nuestra boda">
   <meta property="og:description" content="Sábado 23 de enero de 2027 · Casa Felix de Leon">
   <meta property="og:image" content="https://brandonminta.github.io/boda/assets/img/vista-previa.jpg">
   <meta property="og:type" content="website">
@@ -18,7 +18,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/portada.webp">
-  <link rel="preload" as="image" href="assets/ornamentos/guirnalda.svg">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="cerrado">
@@ -27,37 +26,64 @@
   <div class="sobre" id="sobre">
     <div class="sobre__luz" aria-hidden="true"></div>
     <div class="sobre__papel">
-      <img class="sobre__guirnalda" src="assets/ornamentos/guirnalda.svg" alt="">
+      <div class="sobre__cabecera">
+        <p class="sobre__remite">Brandon <span>&amp;</span> Andrea</p>
+        <p class="etiqueta">23 · 01 · 2027</p>
+      </div>
 
-      <div class="sobre__centro">
-        <p class="etiqueta">Estás invitado a nuestra boda</p>
+      <!-- Sobre con carta (todo el sobre se puede tocar) -->
+      <div class="carta-sobre" id="cartaSobre">
+        <div class="carta-sobre__fondo" aria-hidden="true"></div>
+
+        <div class="carta" aria-hidden="true">
+          <p class="carta__rotulo">Nuestra boda</p>
+          <span class="divisor divisor--mini"></span>
+          <p class="carta__nombres">Brandon <span>&amp;</span> Andrea</p>
+          <p class="carta__fecha">23 · 01 · 2027</p>
+        </div>
+
+        <svg class="carta-sobre__frente" viewBox="0 0 400 270" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="papelSobre" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6E7A4F"/><stop offset="1" stop-color="#58623F"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 0 L200 150 L400 0 V270 H0Z" fill="url(#papelSobre)"/>
+          <path d="M0 270 L170 128 M400 270 L230 128" stroke="#2C3320" stroke-opacity=".25" stroke-width="1.2" fill="none"/>
+          <path d="M0 0 L200 150 L400 0" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1" fill="none"/>
+        </svg>
+
+        <p class="carta-sobre__para" id="sobreNombre" hidden></p>
+
+        <div class="carta-sobre__solapa" aria-hidden="true">
+          <svg viewBox="0 0 400 160" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="papelSolapa" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5E6944"/><stop offset="1" stop-color="#76825A"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0 H400 L214 152 Q200 162 186 152Z" fill="url(#papelSolapa)"/>
+            <path d="M0 0 L186 152 Q200 162 214 152 L400 0" stroke="#2C3320" stroke-opacity=".3" stroke-width="1.2" fill="none"/>
+          </svg>
+        </div>
 
         <button class="sello" id="abrir" type="button" aria-label="Abrir invitación">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
               <radialGradient id="cera" cx=".38" cy=".32" r=".75">
-                <stop offset="0" stop-color="#8E3A4B"/><stop offset=".6" stop-color="#6B2433"/><stop offset="1" stop-color="#47141E"/>
+                <stop offset="0" stop-color="#FBF6EA"/><stop offset=".6" stop-color="#E4D8BC"/><stop offset="1" stop-color="#BFAE86"/>
               </radialGradient>
               <filter id="borde-cera"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
             </defs>
             <circle cx="60" cy="60" r="52" fill="url(#cera)" filter="url(#borde-cera)"/>
-            <circle cx="60" cy="60" r="40" fill="none" stroke="#F2DCD3" stroke-opacity=".35" stroke-width="1"/>
-            <circle cx="60" cy="60" r="36.5" fill="none" stroke="#2E0C12" stroke-opacity=".35" stroke-width="1"/>
-            <text x="60" y="69" text-anchor="middle" font-family="Bodoni Moda, serif" font-style="italic" font-size="27" fill="#F4E4DC">B<tspan font-size="17" dx="2" dy="-2">&amp;</tspan><tspan dx="2" dy="2">A</tspan></text>
+            <circle cx="60" cy="60" r="40" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1"/>
+            <circle cx="60" cy="60" r="36.5" fill="none" stroke="#8C7A52" stroke-opacity=".45" stroke-width="1"/>
+            <text x="60" y="69" text-anchor="middle" font-family="Bodoni Moda, serif" font-style="italic" font-size="27" fill="#3F4829">B<tspan font-size="17" dx="2" dy="-2">&amp;</tspan><tspan dx="2" dy="2">A</tspan></text>
           </svg>
         </button>
-
-        <p class="sobre__para" id="sobrePara" hidden>
-          <span class="etiqueta">Con mucho cariño para</span>
-          <span class="sobre__nombre" id="sobreNombre"></span>
-        </p>
-
-        <button class="boton" id="abrir2" type="button">Abrir invitación</button>
       </div>
 
-      <p class="sobre__pie">23 · 01 · 2027</p>
-      <img class="sobre__ramo sobre__ramo--izq" src="assets/ornamentos/esquina.svg" alt="">
-      <img class="sobre__ramo sobre__ramo--der" src="assets/ornamentos/esquina.svg" alt="">
+      <p class="sobre__pie">Toca el sello para abrir</p>
     </div>
   </div>
 
@@ -65,13 +91,13 @@
   <button class="disco-mini" id="discoMini" type="button" aria-label="Pausar música">
     <span class="vinilo"><span class="vinilo__etiqueta"></span></span>
   </button>
-  <audio id="cancion" src="assets/audio/cancion.mp3" preload="auto" loop></audio>
+  <audio id="cancion" preload="auto"></audio>
 
   <main class="invitacion" id="invitacion">
 
     <!-- ═════════ 1 · PORTADA ═════════ -->
     <section class="hero">
-      <p class="etiqueta aparece" style="--d:0">¡Nos casamos!</p>
+      <p class="etiqueta aparece" style="--d:0">Nos casamos</p>
       <h1 class="nombres aparece" style="--d:1">
         <span>Brandon</span>
         <span class="nombres__y">&amp;</span>
@@ -79,11 +105,11 @@
       </h1>
 
       <figure class="arco aparece" style="--d:2">
-        <img class="arco__guirnalda" src="assets/ornamentos/guirnalda.svg" alt="">
         <div class="arco__marco">
-          <img class="arco__foto" src="assets/img/portada.webp" alt="Brandon y Andrea">
+          <div class="foto-pelicula arco__foto">
+            <img src="assets/img/portada.webp" alt="Brandon y Andrea">
+          </div>
         </div>
-        <img class="arco__ramo" src="assets/ornamentos/esquina.svg" alt="">
       </figure>
 
       <p class="hero__fecha aparece" style="--d:3">Sábado <i></i> 23 · Enero · 2027</p>
@@ -106,15 +132,34 @@
       </button>
     </section>
 
-    <!-- ═════════ 2 · BENDICIÓN Y PADRES ═════════ -->
+    <!-- ═════════ CARTA PERSONAL (solo con enlace personalizado) ═════════ -->
+    <section class="bloque mensaje" id="mensaje" hidden>
+      <div class="mensaje__papel revela">
+        <p class="mensaje__saludo" id="saludo"></p>
+        <p class="texto" id="mensajeTexto">Con mucha alegría queremos que sean parte del día en que uniremos nuestras vidas ante Dios.</p>
+
+        <div class="reserva">
+          <p class="reserva__texto">Hemos reservado</p>
+          <p class="reserva__numero" id="pasesNumero">2</p>
+          <p class="reserva__texto" id="pasesTexto">lugares para ustedes</p>
+        </div>
+
+        <p class="mensaje__nota" id="pasesNota">Si por algún motivo no pudieran acompañarnos, les pedimos avisarnos lo antes posible para poder organizarnos.</p>
+        <a class="mensaje__enlace" id="btnAviso" href="#" target="_blank" rel="noopener" hidden>Avisar a los novios</a>
+
+        <p class="mensaje__firma">Con cariño,<br><span>Brandon &amp; Andrea</span></p>
+      </div>
+    </section>
+
+    <!-- ═════════ 2 · NUESTROS PADRES ═════════ -->
     <section class="bloque bloque--lavado">
-      <img class="divisor revela" src="assets/ornamentos/divisor.svg" alt="">
+      <span class="divisor revela" aria-hidden="true"></span>
       <blockquote class="cita revela">
         <p>“He aquí, herencia de Jehová son los hijos; cosa de estima el fruto del vientre.”</p>
         <cite>Salmos 127:3</cite>
       </blockquote>
 
-      <p class="etiqueta revela">Bajo la bendición de Dios<br>y de nuestros padres</p>
+      <p class="texto texto--acento revela">Con gratitud a Dios y a nuestros padres, que con su amor y su ejemplo nos enseñaron a amar.</p>
 
       <div class="padres revela">
         <div>
@@ -125,27 +170,32 @@
         <span class="padres__linea" aria-hidden="true"></span>
         <div>
           <p class="padres__rol">Padres de la novia</p>
-          <p>Freddy Zaldumbide</p>
+          <p>Freddy Zaldumbide <span class="cruz" title="En memoria">†</span></p>
           <p>Silvia Nuñez</p>
         </div>
       </div>
     </section>
 
-    <figure class="ovalo revela">
-      <div class="ovalo__marco"><img src="assets/img/propuesta.webp" alt="El día de la propuesta" loading="lazy"></div>
-      <img class="ovalo__ramo" src="assets/ornamentos/esquina.svg" alt="">
+    <figure class="marco-vintage revela">
+      <div class="marco-vintage__linea">
+        <div class="marco-vintage__papel">
+          <div class="foto-pelicula">
+            <img src="assets/img/propuesta.webp" alt="El día de la propuesta" loading="lazy">
+          </div>
+        </div>
+      </div>
     </figure>
 
     <!-- ═════════ 3 · LA FECHA ═════════ -->
     <section class="bloque">
-      <blockquote class="cita cita--chica revela">
-        <p>“Más valen dos que uno, porque obtienen más fruto de su esfuerzo. Si caen, el uno levanta al otro. ¡Ay del que cae y no tiene quien lo levante!”</p>
+      <blockquote class="cita revela">
+        <p>“Más valen dos que uno, porque obtienen más fruto de su esfuerzo. Si caen, el uno levanta al otro.”</p>
         <cite>Eclesiastés 4:9-10</cite>
       </blockquote>
 
-      <img class="divisor divisor--chico revela" src="assets/ornamentos/divisor.svg" alt="">
+      <span class="divisor revela" aria-hidden="true"></span>
 
-      <p class="texto revela">Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amamos los hace inolvidables.</p>
+      <p class="texto revela">Hay momentos que son especiales por sí solos, pero compartirlos con quienes amamos los hace inolvidables.</p>
       <p class="texto texto--acento revela">Celebraremos este día con amor, alegría y gratitud a Dios.</p>
 
       <div class="fecha revela">
@@ -166,12 +216,11 @@
       <p class="cuenta__fin" id="cuentaFin" hidden>¡Hoy es el gran día!</p>
     </section>
 
-    <!-- Ceremonia -->
-    <section class="bloque bloque--tarjeta">
+    <!-- ═════════ 4 · CEREMONIA ═════════ -->
+    <section class="bloque bloque--oliva">
       <article class="tarjeta revela">
-        <img class="tarjeta__guirnalda" src="assets/ornamentos/guirnalda.svg" alt="">
         <p class="etiqueta">Ceremonia cristiana</p>
-        <p class="tarjeta__hora">11:00 <small>a. m.</small></p>
+        <p class="tarjeta__hora">10:30 <small>a. m.</small></p>
         <span class="tarjeta__sep" aria-hidden="true"></span>
         <img class="logo-lugar" src="assets/img/logo-lugar.png" alt="Casa Felix de Leon" loading="lazy">
         <div class="botones">
@@ -190,67 +239,45 @@
         <img class="c-a revela" src="assets/img/anillo.webp" alt="" loading="lazy">
         <img class="c-b revela" src="assets/img/manos.webp" alt="" loading="lazy">
         <img class="c-ancha revela" src="assets/img/montana.webp" alt="" loading="lazy">
-        <img class="c-c revela" src="assets/img/ventana.webp" alt="" loading="lazy">
-        <img class="c-d revela" src="assets/img/padres.webp" alt="" loading="lazy">
-      </div>
-    </section>
-
-    <!-- ═════════ 4 · VESTIMENTA Y PASES ═════════ -->
-    <section class="bloque bloque--lavado">
-      <img class="divisor revela" src="assets/ornamentos/divisor.svg" alt="">
-      <p class="etiqueta revela">Código de vestimenta</p>
-      <h2 class="titulo revela">Formal · Elegante</h2>
-      <div class="vestimenta revela" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><path d="M22 8l10 10 10-10 12 6-4 42H14L10 14z M32 18v38 M22 8l4 22 6-12 6 12 4-22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M29 21l3 3 3-3-3-2z" fill="currentColor"/></svg>
-        <svg viewBox="0 0 64 64"><path d="M26 6v10l-4 8 4 6-12 28h36L38 30l4-6-4-8V6 M26 16h12 M26 30h12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-      </div>
-
-      <div class="pase revela" id="pases" hidden>
-        <p class="etiqueta">Pase de honor</p>
-        <p class="pase__texto">Hemos reservado</p>
-        <p class="pase__numero" id="pasesNumero">2</p>
-        <p class="pase__texto" id="pasesTexto">lugares para ustedes</p>
-      </div>
-
-      <div class="confirmar revela">
-        <p class="texto">Tu presencia es muy importante para nosotros. Por favor confirma tu asistencia<span id="confirmarFecha"></span>.</p>
-        <div class="botones">
-          <a class="boton" id="btnSi" href="#" target="_blank" rel="noopener">Confirmar asistencia</a>
-          <a class="boton boton--linea" id="btnNo" href="#" target="_blank" rel="noopener">No podré asistir</a>
+        <div class="polaroids">
+          <img class="polaroid polaroid--izq revela" src="assets/img/ventana.webp" alt="" loading="lazy">
+          <img class="polaroid polaroid--der revela" src="assets/img/padres.webp" alt="" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- ═════════ 5 · REGALOS ═════════ -->
-    <section class="bloque">
-      <img class="ramito revela" src="assets/ornamentos/ramito.svg" alt="">
+    <!-- ═════════ 5 · VESTIMENTA ═════════ -->
+    <section class="bloque bloque--lavado">
+      <div class="vestimenta-bloque revela">
+        <p class="etiqueta">Código de vestimenta</p>
+        <h2 class="titulo">Formal</h2>
+        <div class="vestimenta" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M22 8l10 10 10-10 12 6-4 42H14L10 14z M32 18v38 M22 8l4 22 6-12 6 12 4-22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M29 21l3 3 3-3-3-2z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 64 64"><path d="M26 6v10l-4 8 4 6-12 28h36L38 30l4-6-4-8V6 M26 16h12 M26 30h12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 6 · LLUVIA DE SOBRES ═════════ -->
+    <section class="bloque bloque--oscuro bloque--regalo">
+      <svg class="icono-sobre revela" viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 4l30 22L62 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
       <p class="etiqueta revela">Con mucho cariño</p>
       <h2 class="titulo revela">Lluvia de sobres</h2>
-      <p class="texto revela">El regalo más hermoso será compartir este día contigo. Si deseas obsequiarnos algo más, tendremos lluvia de sobres para seguir construyendo nuestros sueños juntos.</p>
-      <p class="texto revela">Les agradecemos por cualquier contribución que sientan hacer, pero sobre todo sus oraciones para nuestro nuevo hogar.</p>
-      <p class="texto texto--chico revela">Para quienes con mucho amor nos han preguntado cómo apoyarnos o qué nos hace falta para nuestro nuevo hogar, les compartimos nuestros datos bancarios:</p>
-
-      <div class="banco revela">
-        <p class="banco__nombre" id="bancoNombre"></p>
-        <p class="banco__tipo" id="bancoTipo"></p>
-        <p class="banco__numero" id="bancoNumero"></p>
-        <p class="banco__titular" id="bancoTitular"></p>
-        <p class="banco__ci" id="bancoCedula"></p>
-        <button class="boton boton--linea boton--chico" id="copiar" type="button">Copiar número de cuenta</button>
-      </div>
+      <p class="texto revela">Su presencia es nuestro mejor regalo. Si desean tener un detalle con nosotros, el día de la boda tendremos una lluvia de sobres para seguir construyendo nuestro hogar.</p>
+      <p class="texto texto--acento revela">Y sobre todo, gracias por sus oraciones por esta nueva etapa.</p>
     </section>
 
     <!-- Cierre -->
     <section class="cierre">
-      <img class="cierre__foto" src="assets/img/cierre.webp" alt="" loading="lazy">
+      <div class="cierre__foto foto-pelicula foto-pelicula--luz">
+        <img src="assets/img/cierre.webp" alt="" loading="lazy">
+      </div>
       <div class="cierre__texto revela">
         <p class="cierre__frase">Gracias por ser parte de nuestra historia</p>
         <p class="cierre__nombres">Brandon <span>&amp;</span> Andrea</p>
       </div>
     </section>
   </main>
-
-  <div class="aviso" id="aviso" role="status"></div>
 
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>

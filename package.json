@@ -4,7 +4,6 @@
   "scripts": {
     "fotos": "node scripts/optimizar-fotos.js",
     "logo": "node scripts/logo.js",
-    "ornamentos": "node scripts/ornamentos.js",
     "invitaciones": "node scripts/generar-invitaciones.js",
     "ver": "npx --yes serve docs -l 8080"
   },
