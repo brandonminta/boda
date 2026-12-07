@@ -64,9 +64,9 @@
     $('pasesTexto').textContent = T(
       `${invitado.pases === 1 ? 'lugar' : 'lugares'} para ustedes`, 'lugar para usted', 'lugar para ti');
     $('pasesNota').textContent = T(
-      'Si por algún motivo no pudieran acompañarnos, les pedimos avisarnos lo antes posible para poder organizarnos.',
-      'Si por algún motivo no pudiera acompañarnos, le pedimos avisarnos lo antes posible para poder organizarnos.',
-      'Si por algún motivo no pudieras acompañarnos, te pedimos avisarnos lo antes posible para poder organizarnos.');
+      'Si no pudieran acompañarnos, les pedimos avisarnos lo antes posible.',
+      'Si no pudiera acompañarnos, le pedimos avisarnos lo antes posible.',
+      'Si no pudieras acompañarnos, te pedimos avisarnos lo antes posible.');
     $('mensaje').hidden = false;
 
     // Aviso discreto por WhatsApp (solo si hay número configurado y viene un invitado)

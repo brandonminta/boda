@@ -28,8 +28,6 @@
 
   --ancho: 480px;
   --suave: cubic-bezier(.22, .61, .36, 1);
-  --grano-foto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --pelicula: sepia(.2) saturate(.82) contrast(.9) brightness(1.05) hue-rotate(-6deg);
   --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -73,6 +71,7 @@ p { margin: 0; }
 }
 .texto { margin: 0 auto 1.1rem; max-width: 23rem; text-wrap: pretty; font-size: 1.15rem; line-height: 1.6; color: var(--tinta-suave); }
 .texto--acento { text-wrap: balance; font-style: italic; font-size: 1.2rem; color: var(--oliva); }
+.texto--oracion { font-size: 1.5rem; line-height: 1.4; margin-top: 1.6rem; }
 
 /* ───────── Botones ───────── */
 .botones { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-top: 1.6rem; }
@@ -263,18 +262,10 @@ p { margin: 0; }
 .arco__foto { border-radius: 999px 999px 3px 3px; }
 .arco__foto img { aspect-ratio: 3 / 4.1; object-position: 50% 64%; }
 
-/* ───────── Efecto película (vintage juvenil) ─────────
-   Tono cálido y desaturado, negros lavados, grano y viñeta suave. */
+/* ───────── Efecto película ─────────
+   El tono antiguo, grano, polvo y desgaste vienen ya en las fotos (npm run fotos). */
 .foto-pelicula { position: relative; overflow: hidden; isolation: isolate; }
-.foto-pelicula img { width: 100%; height: 100%; object-fit: cover; filter: var(--pelicula); }
-.foto-pelicula::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background:
-    var(--grano-foto),
-    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(44, 34, 18, .28) 100%),
-    linear-gradient(rgba(255, 236, 205, .07), rgba(255, 236, 205, .07));
-  mix-blend-mode: multiply;
-}
+.foto-pelicula img { width: 100%; height: 100%; object-fit: cover; }
 /* Destello de luz cálido (light leak) */
 .foto-pelicula--luz::before {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -457,7 +448,7 @@ p { margin: 0; }
   grid-template-areas: "arco a" "arco b" "ancha ancha" "pol pol";
 }
 .collage img {
-  width: 100%; height: 100%; object-fit: cover; filter: var(--pelicula);
+  width: 100%; height: 100%; object-fit: cover;
   outline: 1px solid rgba(255,255,255,.65); outline-offset: -7px;
 }
 .c-arco { grid-area: arco; border-radius: 999px 999px 4px 4px; aspect-ratio: 3 / 4.6; }
