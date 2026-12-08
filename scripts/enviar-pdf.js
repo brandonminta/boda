@@ -11,10 +11,9 @@ const { chromium } = require('playwright');
 const DIR = path.join(__dirname, '..', 'invitados');
 const CSV = path.join(DIR, 'enlaces.csv');
 const PDF = path.join(DIR, 'enviar.pdf');
-const MENSAJE = (nombre, enlace) =>
-  `${nombre} 🤍\n\nGracias por confirmar que nos acompañarán. Con mucha alegría les compartimos la invitación oficial a nuestra boda:\n${enlace}\n\nCon cariño, Brandon & Andrea`;
+// El mensaje (tú / usted / ustedes) lo arma  npm run invitaciones  en la columna «wa» de enlaces.csv.
 
-if (!fs.existsSync(CSV)) { console.error('Primero corre: npm run invitaciones'); process.exit(1); }
+if (!fs.existsSync(CSV) || !/,wa\s*$/m.test(fs.readFileSync(CSV, 'utf8').split('\n')[0])) { console.error('Primero corre: npm run invitaciones'); process.exit(1); }
 
 // enlaces.csv: nombre,pases,enlace (con comillas si hace falta)
 function leer(texto) {
@@ -30,7 +29,7 @@ function leer(texto) {
   }
   if (campo || fila.length) { fila.push(campo); filas.push(fila); }
   return filas.filter((f) => f.some((v) => v.trim())).slice(1)
-    .map(([nombre, pases, enlace]) => ({ nombre, pases: +pases, enlace }));
+    .map(([nombre, pases, enlace, wa]) => ({ nombre, pases: +pases, enlace, wa }));
 }
 const invitados = leer(fs.readFileSync(CSV, 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -53,7 +52,7 @@ const html = `<!doctype html><meta charset="utf-8">
 <p class="sub">${invitados.length} invitaciones · ${total} lugares · toca «WhatsApp» y elige el chat</p>
 ${invitados.map((g) => `<div class="g"><div class="n">${esc(g.nombre)}<small>${g.pases} ${g.pases === 1 ? 'lugar' : 'lugares'}</small></div>
 <a class="ver" href="${esc(g.enlace)}">ver</a>
-<a class="wa" href="https://wa.me/?text=${encodeURIComponent(MENSAJE(g.nombre, g.enlace))}">WhatsApp</a></div>`).join('\n')}`;
+<a class="wa" href="${esc(g.wa)}">WhatsApp</a></div>`).join('\n')}`;
 
 // Usa el navegador de Playwright; si la versión exacta no está, busca otro instalado.
 async function abrirNavegador() {

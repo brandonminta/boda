@@ -75,6 +75,24 @@ function cifrar(codigo, datos) {
 const referencia = (codigo) => sha('ref:' + codigo).toString('hex').slice(0, 16);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// ───────── Mensaje de WhatsApp ─────────
+// Mismo trato que la invitación: varios lugares → ustedes · «Apreciado/a», «Estimado/a» → usted · «Querido/a» → tú.
+// Sin emojis: al pasar por el enlace de WhatsApp algunos llegaban como «�» (carácter desconocido).
+function mensajeWhatsApp(nombre, pases, saludoCSV, enlace) {
+  const uno = pases === 1;
+  const saludo = saludoCSV || (/^familia\b/i.test(nombre) ? 'Estimada' : uno ? 'Querido(a)' : 'Queridos');
+  const forma = !uno ? 'ustedes' : /^(estimad|apreciad)/i.test(saludo) ? 'usted' : 'tu';
+  const [acompanar, compartir] = {
+    ustedes: ['nos acompañarán', 'les compartimos'],
+    usted: ['nos acompañará', 'le compartimos'],
+    tu: ['nos acompañarás', 'te compartimos'],
+  }[forma];
+  return `${saludo} ${nombre}:\n\nGracias por confirmar que ${acompanar}. Con mucha alegría ${compartir} la invitación oficial a nuestra boda:\n${enlace}\n\nCon cariño,\nBrandon y Andrea`;
+}
+// api.whatsapp.com conserva mejor los acentos y caracteres especiales que wa.me
+const enlaceWhatsApp = (telefono, mensaje) =>
+  `https://api.whatsapp.com/send?${telefono ? `phone=${telefono}&` : ''}text=${encodeURIComponent(mensaje)}`;
+
 // ───────── Lista de invitados ─────────
 if (!fs.existsSync(CSV)) {
   fs.mkdirSync(DIR, { recursive: true });
@@ -108,10 +126,10 @@ const filas = invitados.filter((g) => g.nombre).map((g) => {
   tabla[referencia(g.codigo)] = cifrar(g.codigo, datos);
 
   const enlace = `${BASE}?i=${g.codigo}`;
-  const mensaje = `${g.nombre} 🤍\n\nGracias por confirmar que nos acompañarán. Con mucha alegría les compartimos la invitación oficial a nuestra boda:\n${enlace}\n\nCon cariño, Brandon & Andrea`;
+  const mensaje = mensajeWhatsApp(g.nombre, pases, g.saludo, enlace);
   const telefono = (g.telefono || '').replace(/\D/g, '');
-  const wa = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
-  return { nombre: g.nombre, pases, telefono, enlace, wa };
+  const wa = enlaceWhatsApp(telefono, mensaje);
+  return { nombre: g.nombre, pases, telefono, enlace, wa, mensaje };
 });
 
 // Datos cifrados para la invitación (ordenados: el archivo solo cambia si cambian los datos)
@@ -121,7 +139,7 @@ const antes = fs.existsSync(DATOS) ? fs.readFileSync(DATOS, 'utf8') : '';
 const ahora = JSON.stringify(ordenada, null, 1) + '\n';
 fs.writeFileSync(DATOS, ahora);
 
-escribirCSV(path.join(DIR, 'enlaces.csv'), ',', ['nombre', 'pases', 'enlace'], filas);
+escribirCSV(path.join(DIR, 'enlaces.csv'), ',', ['nombre', 'pases', 'enlace', 'wa'], filas);
 
 fs.writeFileSync(path.join(DIR, 'enviar.html'), `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Enviar invitaciones</title>
