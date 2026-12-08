@@ -372,7 +372,6 @@ p { margin: 0; }
 .bloque--oscuro .titulo { color: var(--crema); }
 .bloque--oscuro .texto { color: rgba(248, 244, 236, .88); }
 .bloque--regalo { padding-bottom: 3rem; }
-.texto--chico { font-size: 1.02rem; }
 .banco {
   margin: 1.6rem auto 2.2rem; padding: 2rem 1.2rem 1.6rem; max-width: 21rem;
   background: var(--grano), var(--crema); color: var(--tinta);
@@ -384,6 +383,7 @@ p { margin: 0; }
 .banco__tipo { margin-top: .2rem; font-family: var(--rotulo); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--oliva-medio); }
 .banco__numero { margin: .9rem 0 .7rem; font-size: 1.75rem; line-height: 1.2; letter-spacing: .06em; color: var(--oliva); }
 .banco__titular { font-size: 1.15rem; color: var(--tinta); }
+.banco a { color: inherit; text-decoration: none; pointer-events: none; } /* por si el teléfono igual crea un enlace */
 .banco__ci { margin-bottom: 1.2rem; font-size: 1rem; color: var(--tinta-suave); font-variant-numeric: lining-nums; }
 .icono-sobre { width: 48px; margin: 0 auto 1.4rem; color: var(--salvia-clara); }
 /* Divisor editorial: línea · rombo · línea */
@@ -532,7 +532,8 @@ p { margin: 0; }
 
 /* Cierre */
 .cierre {
-  position: relative; min-height: 92svh; display: grid; place-items: end center; text-align: center; overflow: hidden;
+  position: relative; min-height: 80svh; display: grid; place-items: end center;
+  text-align: center; overflow: hidden;
   background: var(--grano), var(--fondo-oscuro);
 }
 .cierre__foto {
@@ -544,8 +545,10 @@ p { margin: 0; }
   -webkit-mask-image: var(--difuminado);
           mask-image: var(--difuminado);
 }
-.cierre::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(31, 36, 22, .85)); }
-.cierre__texto { position: relative; z-index: 1; padding: 0 1.5rem calc(5.2rem + env(safe-area-inset-bottom)); /* deja libre el disco flotante y la barra del iPhone */ color: var(--crema); }
+.cierre::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 70%, rgba(31, 36, 22, .35)); }
+/* Despedida: al final de «Lluvia de sobres», antes de la foto */
+.cierre__texto { margin-top: 3.2rem; color: var(--crema); }
+.divisor--claro { margin-bottom: 2.4rem; filter: brightness(0) invert(.86) sepia(.2); opacity: .7; }
 .cierre__frase { margin-bottom: .5rem; font-size: 1.3rem; font-style: italic; }
 .cierre__nombres { font-family: var(--display); font-style: italic; font-size: 2.4rem; line-height: 1.1; }
 .cierre__nombres span { font-size: .6em; color: var(--salvia-clara); }

@@ -7,6 +7,8 @@
   <meta name="description" content="Con mucho agrado les presentamos la invitación a nuestra boda. Sábado 23 de enero de 2027.">
   <meta name="theme-color" content="#4B5535">
   <meta name="robots" content="noindex, nofollow">
+  <!-- Evita que el iPhone convierta números (cuenta, cédula) en enlaces azules de teléfono -->
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 
   <!-- Vista previa al compartir por WhatsApp -->
   <meta property="og:site_name" content="Brandon & Andrea">
@@ -25,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/portada.webp?v=d8d2fb05">
-  <link rel="stylesheet" href="css/estilos.css?v=670c49f9">
+  <link rel="stylesheet" href="css/estilos.css?v=ce15690d">
 </head>
 <body class="cerrado">
 
@@ -271,8 +273,7 @@
       <svg class="icono-sobre revela" viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 4l30 22L62 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
       <p class="etiqueta revela">Con mucho cariño</p>
       <h2 class="titulo revela">Lluvia de sobres</h2>
-      <p class="texto revela">Su presencia es nuestro mejor regalo. Si desean tener un detalle con nosotros, el día de la boda tendremos una lluvia de sobres.</p>
-      <p class="texto texto--chico revela">Y para quienes con cariño nos han preguntado cómo apoyarnos en nuestro nuevo hogar, o prefieren hacerlo por transferencia, les compartimos nuestros datos:</p>
+      <p class="texto revela">Su presencia es nuestro mejor regalo. Si desean tener un detalle con nosotros, el día de la boda tendremos una lluvia de sobres o, si les resulta más cómodo, pueden hacerlo por transferencia.</p>
 
       <div class="banco revela">
         <p class="banco__nombre" id="bancoNombre"></p>
@@ -283,16 +284,18 @@
         <button class="boton boton--linea boton--chico" id="copiar" type="button">Copiar número de cuenta</button>
       </div>
       <p class="texto texto--acento texto--oracion revela">Y sobre todo, gracias por sus oraciones en esta nueva etapa.</p>
+
+      <div class="cierre__texto revela">
+        <span class="divisor divisor--claro" aria-hidden="true"></span>
+        <p class="cierre__frase">Gracias por ser parte de nuestra historia</p>
+        <p class="cierre__nombres">Brandon <span>&amp;</span> Andrea</p>
+      </div>
     </section>
 
     <!-- Cierre -->
     <section class="cierre">
       <div class="cierre__foto foto-pelicula foto-pelicula--luz">
         <img src="assets/img/cierre.webp?v=1f477cb3" alt="" loading="lazy">
-      </div>
-      <div class="cierre__texto revela">
-        <p class="cierre__frase">Gracias por ser parte de nuestra historia</p>
-        <p class="cierre__nombres">Brandon <span>&amp;</span> Andrea</p>
       </div>
     </section>
   </main>
