@@ -5,7 +5,8 @@
      · Título  — Bodoni Moda cursiva, 2rem, oliva oscuro         → títulos de sección
      · Texto   — EB Garamond, 1.15rem, tinta suave               → párrafos
      · Acento  — EB Garamond cursiva, 1.2rem, oliva              → frase destacada
-     · Cifra   — Bodoni Moda 500 (23, 10:30, pases)              → datos grandes
+     · Cifra   — Bodoni Moda 600, tamaño óptico bajo (23, 10:30, pases, cuenta)
+                 → trazos finos más gruesos: el 4 no se confunde con un 1
    ═══════════════════════════════════════════════════════════ */
 :root {
   --oliva-900: #2C3320;
@@ -72,6 +73,13 @@ p { margin: 0; }
 .texto { margin: 0 auto 1.1rem; max-width: 23rem; text-wrap: pretty; font-size: 1.15rem; line-height: 1.6; color: var(--tinta-suave); }
 .texto--acento { text-wrap: balance; font-style: italic; font-size: 1.2rem; color: var(--oliva); }
 .texto--oracion { font-size: 1.5rem; line-height: 1.4; margin-top: 1.6rem; }
+
+/* Cifras grandes: Bodoni con su tamaño óptico más pequeño (trazos finos más gruesos) */
+.cifra, .fecha__dia, .tarjeta__hora, .reserva__numero, .banco__numero {
+  font-family: var(--display); font-weight: 600;
+  font-optical-sizing: none; font-variation-settings: 'opsz' 6;
+  font-variant-numeric: lining-nums;
+}
 
 /* ───────── Botones ───────── */
 .botones { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-top: 1.6rem; }
@@ -234,7 +242,8 @@ p { margin: 0; }
 /* ═════════ 1 · PORTADA ═════════ */
 .hero {
   position: relative;
-  padding: 3.4rem 1.6rem 3.4rem;
+  /* Espacio superior + zona segura del iPhone (muesca / isla) */
+  padding: calc(3.6rem + env(safe-area-inset-top)) 1.6rem 3.6rem;
   text-align: center;
   background:
     radial-gradient(80% 30% at 50% 0%, rgba(167,176,138,.3), transparent 70%),
@@ -277,10 +286,9 @@ p { margin: 0; }
 
 .hero__fecha {
   margin-top: 2.6rem;
-  font-family: var(--rotulo); font-size: .86rem; letter-spacing: .26em; text-transform: uppercase; color: var(--oliva);
-  display: flex; align-items: center; justify-content: center; gap: .7rem;
+  font-family: var(--rotulo); font-size: .9rem; letter-spacing: .26em; text-transform: uppercase; color: var(--oliva-900);
+  -webkit-text-stroke: .35px currentColor;  /* Marcellus tiene un solo grosor: un trazo fino lo engrosa apenas */
 }
-.hero__fecha i { width: 22px; height: 1px; background: var(--salvia); }
 
 /* ───────── Tocadiscos ───────── */
 .tocadiscos {
@@ -364,6 +372,19 @@ p { margin: 0; }
 .bloque--oscuro .titulo { color: var(--crema); }
 .bloque--oscuro .texto { color: rgba(248, 244, 236, .88); }
 .bloque--regalo { padding-bottom: 3rem; }
+.texto--chico { font-size: 1.02rem; }
+.banco {
+  margin: 1.6rem auto 2.2rem; padding: 2rem 1.2rem 1.6rem; max-width: 21rem;
+  background: var(--grano), var(--crema); color: var(--tinta);
+  border: 1px solid rgba(217,221,201,.5); border-radius: 8px;
+  outline: 1px solid rgba(75,85,53,.3); outline-offset: -8px;
+  box-shadow: 0 18px 36px rgba(0,0,0,.25);
+}
+.banco__nombre { font-family: var(--display); font-style: italic; font-size: 1.5rem; line-height: 1.2; color: var(--oliva-900); }
+.banco__tipo { margin-top: .2rem; font-family: var(--rotulo); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--oliva-medio); }
+.banco__numero { margin: .9rem 0 .7rem; font-size: 1.75rem; line-height: 1.2; letter-spacing: .06em; color: var(--oliva); }
+.banco__titular { font-size: 1.15rem; color: var(--tinta); }
+.banco__ci { margin-bottom: 1.2rem; font-size: 1rem; color: var(--tinta-suave); font-variant-numeric: lining-nums; }
 .icono-sobre { width: 48px; margin: 0 auto 1.4rem; color: var(--salvia-clara); }
 /* Divisor editorial: línea · rombo · línea */
 .divisor {
@@ -423,7 +444,7 @@ p { margin: 0; }
   border-top: 1px solid var(--salvia); border-bottom: 1px solid var(--salvia);
   font-family: var(--rotulo); font-size: .9rem; letter-spacing: .26em; text-transform: uppercase; color: var(--oliva);
 }
-.fecha__dia { font-family: var(--display); font-weight: 500; font-size: 4.6rem; line-height: 1; color: var(--oliva); }
+.fecha__dia { font-size: 4.6rem; line-height: 1; color: var(--oliva); }
 
 .cuenta { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; max-width: 22rem; margin: 0 auto; }
 .cuenta div {
@@ -431,7 +452,7 @@ p { margin: 0; }
   aspect-ratio: 1; border-radius: 50%;
   background: var(--oliva); box-shadow: inset 0 0 0 4px var(--oliva), inset 0 0 0 5px rgba(217,221,201,.45);
 }
-.cuenta b { font-family: var(--texto); font-weight: 500; font-size: 1.75rem; line-height: 1.1; color: var(--crema); font-variant-numeric: tabular-nums lining-nums; }
+.cuenta b { font-family: var(--texto); font-weight: 600; font-size: 1.75rem; line-height: 1.1; color: var(--crema); font-variant-numeric: tabular-nums lining-nums; }
 .cuenta span { font-family: var(--rotulo); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: var(--salvia-clara); }
 .cuenta__fin { font-family: var(--display); font-size: 1.6rem; font-style: italic; color: var(--oliva); }
 
@@ -443,7 +464,7 @@ p { margin: 0; }
   border: 1px solid rgba(75,85,53,.4); border-radius: 200px 200px 8px 8px;
   outline: 1px solid rgba(75,85,53,.22); outline-offset: -9px;
 }
-.tarjeta__hora { font-family: var(--display); font-weight: 500; font-size: 3rem; line-height: 1; color: var(--oliva-900); }
+.tarjeta__hora { font-size: 3rem; line-height: 1; color: var(--oliva-900); }
 .tarjeta__hora small { font-family: var(--rotulo); font-size: .28em; letter-spacing: .14em; color: var(--oliva-medio); }
 .tarjeta__sep { display: block; width: 40px; height: 1px; margin: 1.4rem auto 1rem; background: var(--salvia); }
 .logo-lugar { width: 160px; margin: 0 auto; }
@@ -495,7 +516,7 @@ p { margin: 0; }
   border-top: 1px solid var(--salvia-clara); border-bottom: 1px solid var(--salvia-clara);
 }
 .reserva__texto { font-size: 1.15rem; font-style: italic; color: var(--tinta-suave); }
-.reserva__numero { margin: .1rem 0; font-family: var(--display); font-weight: 500; font-size: 3.8rem; line-height: 1; color: var(--oliva); }
+.reserva__numero { margin: .1rem 0; font-size: 3.8rem; line-height: 1; color: var(--oliva); }
 .mensaje__nota { font-size: 1rem; line-height: 1.55; color: var(--tinta-suave); text-wrap: pretty; }
 .mensaje__enlace {
   display: inline-block; margin-top: 1rem; padding: .3rem 0;
@@ -524,7 +545,7 @@ p { margin: 0; }
           mask-image: var(--difuminado);
 }
 .cierre::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(31, 36, 22, .85)); }
-.cierre__texto { position: relative; z-index: 1; padding: 0 1.5rem 3.8rem; color: var(--crema); }
+.cierre__texto { position: relative; z-index: 1; padding: 0 1.5rem calc(5.2rem + env(safe-area-inset-bottom)); /* deja libre el disco flotante y la barra del iPhone */ color: var(--crema); }
 .cierre__frase { margin-bottom: .5rem; font-size: 1.3rem; font-style: italic; }
 .cierre__nombres { font-family: var(--display); font-style: italic; font-size: 2.4rem; line-height: 1.1; }
 .cierre__nombres span { font-size: .6em; color: var(--salvia-clara); }

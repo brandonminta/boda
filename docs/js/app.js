@@ -107,10 +107,15 @@
   }
   const alternar = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
 
+  // Al recargar, el navegador volvería a la sección donde estaba: siempre empezamos desde arriba
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
   let abierta = false;
   function abrir() {
     if (abierta) return;
     abierta = true;
+    window.scrollTo(0, 0);
     audio.play().catch(() => {});
     const rapido = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const t = rapido ? [0, 0, 0] : [1000, 2100, 2800];
@@ -122,6 +127,7 @@
     setTimeout(() => sobre.classList.add('final'), t[1]);
     // 4) aparece la invitación
     setTimeout(() => {
+      window.scrollTo(0, 0);
       document.body.classList.remove('cerrado');
       document.body.classList.add('listo');
       sobre.classList.add('abierto');
@@ -174,6 +180,28 @@
   cal.searchParams.set('details', `Ceremonia cristiana · 10:30 a. m.\nCódigo de vestimenta: Formal\n${location.origin + location.pathname}`);
   cal.searchParams.set('location', `${C.lugar} — ${C.mapa}`);
   $('btnCalendario').href = cal.toString();
+
+  // ───────── Datos para transferencia ─────────
+  const b = C.banco;
+  if (b) {
+    $('bancoNombre').textContent = b.nombre;
+    $('bancoTipo').textContent = b.tipo;
+    $('bancoNumero').textContent = `N° ${b.numero}`;
+    $('bancoTitular').textContent = b.titular;
+    $('bancoCedula').textContent = `C.I. ${b.cedula}`;
+    const copiar = $('copiar');
+    const original = copiar.textContent;
+    copiar.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.numero);
+        copiar.textContent = 'Número copiado ✓';
+      } catch {
+        copiar.textContent = `N° ${b.numero}`;
+      }
+      clearTimeout(copiar.t);
+      copiar.t = setTimeout(() => (copiar.textContent = original), 2400);
+    });
+  }
 
   // ───────── Aparición al hacer scroll ─────────
   const io = new IntersectionObserver((entradas) => {

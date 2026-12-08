@@ -34,7 +34,9 @@ function ruido(w, h, celda, rnd) {
 const clamp = (v) => (v < 0 ? 0 : v > 255 ? 255 : v);
 const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-function vintage(data, w, h, ch, seed = 1) {
+// fuerza: 1 = efecto completo; 0.5 = la mitad (mezcla con la foto original).
+function vintage(data, w, h, ch, seed = 1, fuerza = 1) {
+  const original = fuerza < 1 ? Uint8Array.from(data) : null;
   const rnd = prng(seed);
   const n1 = ruido(w, h, Math.max(w, h) / 5, rnd);
   const n2 = ruido(w, h, Math.max(w, h) / 14, rnd);
@@ -122,6 +124,7 @@ function vintage(data, w, h, ch, seed = 1) {
       pinta(x, y, 0.7 * escala, [248, 242, 228], alfa * (0.6 + 0.4 * rnd()));
     }
   }
+  if (original) for (let i = 0; i < data.length; i++) data[i] = Math.round(original[i] + (data[i] - original[i]) * fuerza);
   return data;
 }
 

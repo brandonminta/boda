@@ -44,6 +44,9 @@ npm run ver                 # ver la invitación en http://localhost:8080
    y los datos cifrados `docs/datos/invitados.json`.
 3. `npm run publicar` → sube los datos (1–2 min y ya se ven en la invitación).
 4. Abre `invitados/enviar.html`: «abrir» para revisar, «WhatsApp» para enviar.
+5. **Desde el iPhone:** `npm run enviar-pdf` crea `invitados/enviar.pdf` (formato de teléfono).
+   Pásalo al iPhone (AirDrop, iCloud Drive o envíatelo por WhatsApp), ábrelo y toca «WhatsApp»
+   en cada invitado: se abre WhatsApp con el mensaje listo y eliges el chat. (El PDF no marca los ya enviados.)
 
 **El enlace de cada invitado es fijo** (`https://boda.brapho.com/?i=k7p2x9ma`): puedes cambiar
 su nombre, saludo o lugares, correr los pasos 2 y 3, y el mismo enlace mostrará los datos nuevos.
@@ -60,7 +63,9 @@ Los invitados ya confirmaron, así que no hay botón de confirmar. Si llenas
 
 ### Cambiar fotos
 
-Edita la lista `FOTOS` en `scripts/optimizar-fotos.js` y ejecuta `npm run fotos`.
+Edita la lista `FOTOS` en `scripts/optimizar-fotos.js` y ejecuta `npm run fotos`
+(o `npm run fotos portada` para regenerar solo una). La intensidad del efecto antiguo de cada
+foto se ajusta en `FUERZA` (la portada va al 45 %).
 Los originales en `fotos-novios/` no se suben al repositorio (son ~340 MB).
 
 ### Música

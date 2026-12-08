@@ -23,9 +23,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Marcellus&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/portada.webp?v=88336799">
-  <link rel="stylesheet" href="css/estilos.css?v=8e8378a7">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/portada.webp?v=d8d2fb05">
+  <link rel="stylesheet" href="css/estilos.css?v=670c49f9">
 </head>
 <body class="cerrado">
 
@@ -116,12 +116,12 @@
       <figure class="arco aparece" style="--d:2">
         <div class="arco__marco">
           <div class="foto-pelicula arco__foto">
-            <img src="assets/img/portada.webp?v=88336799" alt="Brandon y Andrea">
+            <img src="assets/img/portada.webp?v=d8d2fb05" alt="Brandon y Andrea">
           </div>
         </div>
       </figure>
 
-      <p class="hero__fecha aparece" style="--d:3">Sábado <i></i> 23 · Enero · 2027</p>
+      <p class="hero__fecha aparece" style="--d:3">Sábado 23 · Enero · 2027</p>
 
       <!-- Tocadiscos -->
       <button class="tocadiscos aparece" style="--d:4" id="tocadiscos" type="button" aria-label="Pausar música">
@@ -136,7 +136,7 @@
         </span>
         <span class="tocadiscos__texto">
           <span class="etiqueta" id="estadoMusica">Sonando</span>
-          <span class="tocadiscos__titulo">Nuestra canción</span>
+          <span class="tocadiscos__titulo">Algo contigo</span>
         </span>
       </button>
     </section>
@@ -272,6 +272,16 @@
       <p class="etiqueta revela">Con mucho cariño</p>
       <h2 class="titulo revela">Lluvia de sobres</h2>
       <p class="texto revela">Su presencia es nuestro mejor regalo. Si desean tener un detalle con nosotros, el día de la boda tendremos una lluvia de sobres.</p>
+      <p class="texto texto--chico revela">Y para quienes con cariño nos han preguntado cómo apoyarnos en nuestro nuevo hogar, o prefieren hacerlo por transferencia, les compartimos nuestros datos:</p>
+
+      <div class="banco revela">
+        <p class="banco__nombre" id="bancoNombre"></p>
+        <p class="banco__tipo" id="bancoTipo"></p>
+        <p class="banco__numero" id="bancoNumero"></p>
+        <p class="banco__titular" id="bancoTitular"></p>
+        <p class="banco__ci" id="bancoCedula"></p>
+        <button class="boton boton--linea boton--chico" id="copiar" type="button">Copiar número de cuenta</button>
+      </div>
       <p class="texto texto--acento texto--oracion revela">Y sobre todo, gracias por sus oraciones en esta nueva etapa.</p>
     </section>
 
@@ -287,7 +297,7 @@
     </section>
   </main>
 
-  <script src="js/config.js?v=ff26125e"></script>
-  <script src="js/app.js?v=93600634"></script>
+  <script src="js/config.js?v=4c9a4d67"></script>
+  <script src="js/app.js?v=6680451b"></script>
 </body>
 </html>
