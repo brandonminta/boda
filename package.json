@@ -7,7 +7,8 @@
     "invitaciones": "node scripts/generar-invitaciones.js",
     "ver": "npx --yes serve docs -l 8080",
     "vista-previa": "node scripts/vista-previa.js",
-    "publicar": "git add docs/datos/invitados.json && (git diff --cached --quiet || git commit -m \"Actualizar invitados\") && git push"
+    "publicar": "node scripts/versionar.js && git add docs && (git diff --cached --quiet || git commit -m \"Actualizar invitación\") && git push",
+    "versionar": "node scripts/versionar.js"
   },
   "description": "Invitación digital de boda · Brandon & Andrea · 23.01.2027",
   "devDependencies": {
