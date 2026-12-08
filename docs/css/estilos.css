@@ -380,10 +380,17 @@ p { margin: 0; }
 .cita p { text-wrap: balance; margin: 0 0 .9rem; font-size: 1.3rem; font-style: italic; line-height: 1.5; color: var(--tinta); }
 .cita cite { font-family: var(--rotulo); font-style: normal; font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; color: var(--oliva-medio); }
 
-.padres { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 2rem; }
+.padres { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; column-gap: 1rem; margin-top: 2rem; }
+.padres > div { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; align-items: end; }
+.padres > div:first-child { grid-column: 1; }
+.padres > div:last-child { grid-column: 3; }
+.padres > div > p:not(.padres__rol) { align-self: start; white-space: nowrap; font-size: clamp(1rem, 4.4vw, 1.15rem); }
+.padres__linea { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 .padres p { font-size: 1.15rem; line-height: 1.5; color: var(--tinta); }
-.cruz { font-size: .85em; color: var(--oliva-medio); margin-left: .1em; }
+.nombre-memoria { position: relative; }
+.cruz { position: absolute; right: 100%; top: 0; padding-right: .3em; font-size: .85em; color: var(--oliva-medio); }
 .padres .padres__rol { margin-bottom: .5rem; font-family: var(--rotulo); font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--oliva-medio); }
+@media (max-width: 400px) { .padres .padres__rol { letter-spacing: .12em; } }
 .padres__linea { width: 1px; height: 82px; background: linear-gradient(transparent, var(--salvia), transparent); }
 
 /* Foto con marco vintage (esquinas recortadas) */
