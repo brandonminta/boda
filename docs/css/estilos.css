@@ -371,7 +371,7 @@ p { margin: 0; }
 .bloque--oscuro .etiqueta, .bloque--oscuro .texto--acento { color: var(--salvia-clara); }
 .bloque--oscuro .titulo { color: var(--crema); }
 .bloque--oscuro .texto { color: rgba(248, 244, 236, .88); }
-.bloque--regalo { padding-bottom: 3rem; }
+.bloque--regalo { padding-bottom: 1.5rem; }
 .banco {
   margin: 1.6rem auto 2.2rem; padding: 2rem 1.2rem 1.6rem; max-width: 21rem;
   background: var(--grano), var(--crema); color: var(--tinta);
@@ -465,7 +465,7 @@ p { margin: 0; }
   outline: 1px solid rgba(75,85,53,.22); outline-offset: -9px;
 }
 .tarjeta__hora { font-size: 3rem; line-height: 1; color: var(--oliva-900); }
-.tarjeta__hora small { font-family: var(--rotulo); font-size: .28em; letter-spacing: .14em; color: var(--oliva-medio); }
+.tarjeta__hora small { display: block; margin-top: .55rem; padding-left: .14em; /* compensa el espaciado para centrar */ font-family: var(--rotulo); font-weight: 400; font-size: .28em; letter-spacing: .14em; color: var(--oliva-medio); }
 .tarjeta__sep { display: block; width: 40px; height: 1px; margin: 1.4rem auto 1rem; background: var(--salvia); }
 .logo-lugar { width: 160px; margin: 0 auto; }
 
@@ -532,19 +532,20 @@ p { margin: 0; }
 
 /* Cierre */
 .cierre {
-  position: relative; min-height: 80svh; display: grid; place-items: end center;
+  position: relative; aspect-ratio: 1 / 1.12; display: grid; place-items: end center;
   text-align: center; overflow: hidden;
   background: var(--grano), var(--fondo-oscuro);
 }
 .cierre__foto {
   position: absolute; inset: 0;
   --difuminado: linear-gradient(180deg,
-    rgba(0,0,0,0) 0%, rgba(0,0,0,0) 4%, rgba(0,0,0,.02) 8%, rgba(0,0,0,.06) 11%, rgba(0,0,0,.13) 16%,
-    rgba(0,0,0,.22) 21%, rgba(0,0,0,.33) 26%, rgba(0,0,0,.45) 31%, rgba(0,0,0,.57) 36%,
-    rgba(0,0,0,.69) 41%, rgba(0,0,0,.79) 46%, rgba(0,0,0,.88) 51%, rgba(0,0,0,.95) 56%, #000 62%);
+    rgba(0,0,0,0) 0%, rgba(0,0,0,.04) 4%, rgba(0,0,0,.13) 8%,
+    rgba(0,0,0,.27) 12%, rgba(0,0,0,.45) 16%, rgba(0,0,0,.63) 20%,
+    rgba(0,0,0,.79) 24%, rgba(0,0,0,.91) 28%, #000 33%);
   -webkit-mask-image: var(--difuminado);
           mask-image: var(--difuminado);
 }
+.cierre__foto img { object-position: 50% 100%; } /* recorta el techo oscuro: la foto sube */
 .cierre::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 70%, rgba(31, 36, 22, .35)); }
 /* Despedida: al final de «Lluvia de sobres», antes de la foto */
 .cierre__texto { margin-top: 3.2rem; color: var(--crema); }
