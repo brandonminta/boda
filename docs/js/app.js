@@ -41,8 +41,8 @@
     // Saludo: viene en el enlace (columna "saludo" del CSV) o se deduce
     const saludo = invitado.saludo
       || (/^familia\b/i.test(nombre) ? 'Estimada' : uno ? 'Querido(a)' : 'Queridos');
-    // Registro: plural → ustedes · "Estimado/a" → usted · "Querido/a" → tú
-    const forma = !uno ? 'ustedes' : /^estimad/i.test(saludo) ? 'usted' : 'tu';
+    // Registro: plural → ustedes · "Estimado/a" o "Apreciado/a" → usted · "Querido/a" → tú
+    const forma = !uno ? 'ustedes' : /^(estimad|apreciad)/i.test(saludo) ? 'usted' : 'tu';
     const T = (ustedes, usted, tu) => ({ ustedes, usted, tu })[forma];
 
     if (nombre) document.title = `${nombre} · Boda de ${C.novio} & ${C.novia}`;

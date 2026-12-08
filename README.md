@@ -36,7 +36,7 @@ npm run ver                 # ver la invitación en http://localhost:8080
    | Marcos               | 1     | Querido   |               |          |
 
    - `saludo` arma el saludo: «Estimada Familia Pérez:», «Querido Marcos:».
-     «Estimado/a» con 1 lugar trata de usted; «Querido/a», de tú; varios lugares, de ustedes.
+     «Estimado/a» o «Apreciado/a» con 1 lugar trata de usted; «Querido/a», de tú; varios lugares, de ustedes.
    - `telefono` es opcional y **nunca se publica** (solo arma el botón de WhatsApp).
    - `codigo` déjalo vacío: el script lo llena la primera vez. **No lo borres ni lo cambies.**
 
