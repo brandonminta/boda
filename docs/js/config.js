@@ -27,7 +27,7 @@ window.BODA = {
   banco: {
     nombre: 'Banco Pichincha',
     tipo: 'Cuenta de ahorros',
-    numero: '2204385003',
+    numero: '2204385004',
     titular: 'Andrea Zaldumbide',
     cedula: '1726681768',
   },
